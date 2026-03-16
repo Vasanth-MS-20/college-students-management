@@ -127,6 +127,10 @@ Features:
 -   JSON Server
 -   REST-based CRUD using fetch
 
+### PDF
+
+-   React PDF Renderer
+
 ---
 
 ## Features Implemented
