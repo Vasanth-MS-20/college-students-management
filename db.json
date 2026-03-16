@@ -1,0 +1,243 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "clerkUserId": "",
+      "fullName": "Admin User",
+      "email": "admin@college.com",
+      "role": "ADMIN",
+      "permissions": [
+        "USER:CREATE",
+        "USER:READ",
+        "USER:UPDATE",
+        "USER:DELETE",
+        "STUDENT:CREATE",
+        "STUDENT:READ",
+        "STUDENT:UPDATE",
+        "STUDENT:DELETE",
+        "DOCUMENT:READ",
+        "MARKS:CREATE",
+        "MARKS:READ",
+        "MARKS:UPDATE",
+        "MARKS:DELETE",
+        "FEE:CREATE",
+        "FEE:READ",
+        "FEE:UPDATE",
+        "FEE:DELETE"
+      ]
+    },
+    {
+      "id": 2,
+      "clerkUserId": "",
+      "fullName": "John Teacher",
+      "email": "teacher@college.com",
+      "role": "TEACHER",
+      "permissions": [
+        "STUDENT:READ",
+        "DOCUMENT:READ",
+        "MARKS:READ",
+        "MARKS:CREATE",
+        "MARKS:UPDATE",
+        "FEE:READ",
+        "FEE:UPDATE"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "id": 1,
+      "name": "Rahul Kumar",
+      "rollNumber": "CSE001",
+      "department": "CSE",
+      "year": 3,
+      "email": "rahul@gmail.com",
+      "phone": "9999999999",
+      "address": "Chennai",
+      "assignedTeacherId": 2
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "documentType": "BONAFIDE",
+      "issueDate": "2026-03-15",
+      "content": {
+        "certificateNo": "BON-2026-001",
+        "studentName": "Rahul Kumar",
+        "rollNumber": "CSE001",
+        "department": "Computer Science Engineering",
+        "year": 3,
+        "purpose": "Applying for Internship",
+        "issuePlace": "Chennai",
+        "principalName": "Dr. S. Ramesh"
+      },
+      "createdBy": 2
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "documentType": "TRANSFER_CERTIFICATE",
+      "issueDate": "2026-04-10",
+      "content": {
+        "certificateNo": "TC-2026-004",
+        "studentName": "Rahul Kumar",
+        "rollNumber": "CSE001",
+        "department": "Computer Science Engineering",
+        "admissionDate": "2023-06-10",
+        "leavingDate": "2026-04-05",
+        "reasonForLeaving": "Completed Course",
+        "conduct": "Good",
+        "issuedBy": "Academic Office",
+        "principalName": "Dr. S. Ramesh"
+      },
+      "createdBy": 2
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "documentType": "MARKSHEET",
+      "issueDate": "2026-05-01",
+      "content": {
+        "studentName": "Rahul Kumar",
+        "rollNumber": "CSE001",
+        "department": "Computer Science Engineering",
+        "semester": 3,
+        "subjects": [
+          {
+            "subject": "Mathematics",
+            "marksObtained": 85,
+            "maxMarks": 100
+          },
+          {
+            "subject": "Data Structures",
+            "marksObtained": 78,
+            "maxMarks": 100
+          },
+          {
+            "subject": "Operating Systems",
+            "marksObtained": 82,
+            "maxMarks": 100
+          },
+          {
+            "subject": "Database Management Systems",
+            "marksObtained": 90,
+            "maxMarks": 100
+          },
+          {
+            "subject": "Computer Networks",
+            "marksObtained": 76,
+            "maxMarks": 100
+          }
+        ],
+        "totalMarks": 411,
+        "maxTotal": 500,
+        "percentage": 82.2,
+        "result": "PASS"
+      },
+      "createdBy": 2
+    }
+  ],
+  "marks": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "subject": "Mathematics",
+      "marksObtained": 85,
+      "maxMarks": 100,
+      "semester": 3
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "subject": "Data Structures",
+      "marksObtained": 78,
+      "maxMarks": 100,
+      "semester": 3
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "subject": "Operating Systems",
+      "marksObtained": 82,
+      "maxMarks": 100,
+      "semester": 3
+    },
+    {
+      "id": 4,
+      "studentId": 1,
+      "subject": "Database Management Systems",
+      "marksObtained": 90,
+      "maxMarks": 100,
+      "semester": 3
+    },
+    {
+      "id": 5,
+      "studentId": 1,
+      "subject": "Computer Networks",
+      "marksObtained": 76,
+      "maxMarks": 100,
+      "semester": 3
+    },
+    {
+      "id": 6,
+      "studentId": 1,
+      "subject": "Artificial Intelligence",
+      "marksObtained": 88,
+      "maxMarks": 100,
+      "semester": 4
+    },
+    {
+      "id": 7,
+      "studentId": 1,
+      "subject": "Software Engineering",
+      "marksObtained": 81,
+      "maxMarks": 100,
+      "semester": 4
+    },
+    {
+      "id": 8,
+      "studentId": 1,
+      "subject": "Machine Learning",
+      "marksObtained": 84,
+      "maxMarks": 100,
+      "semester": 4
+    },
+    {
+      "id": 9,
+      "studentId": 1,
+      "subject": "Cloud Computing",
+      "marksObtained": 79,
+      "maxMarks": 100,
+      "semester": 4
+    },
+    {
+      "id": 10,
+      "studentId": 1,
+      "subject": "Cyber Security",
+      "marksObtained": 86,
+      "maxMarks": 100,
+      "semester": 4
+    }
+  ],
+  "fees": [
+    {
+      "studentId": 1,
+      "totalAmount": 50000,
+      "paidAmount": 30000,
+      "dueAmount": 20000,
+      "paymentStatus": "PARTIAL",
+      "paymentDates": [
+        {
+          "amount": 10000,
+          "date": "2026-03-10"
+        },
+        {
+          "amount": 20000,
+          "date": "2026-05-10"
+        }
+      ],
+      "id": 1
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
+import { type Student } from "./student.types";
+import { studentsColumns } from "./students.columnsDef";
+import { useGetStudentsTableData } from "./students.api";
+import DataTable from "@/components/ui/DataTable";
+import AddStudentModal from "./AddStudentModal";
+import { PermissionGate } from "@/auth/PermissionGate";
+
+const StudentsTable = () => {
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
+  const [search, setSearch] = useState("");
+  const [sort] = useState<keyof Student>("name");
+  const [order, setOrder] = useState<"asc" | "desc">("asc");
+
+  const debouncedSearch = useDebounce(search, 500);
+
+  const { data, isLoading } = useGetStudentsTableData({
+    page,
+    limit,
+    debouncedSearch,
+    sort,
+    order,
+  });
+
+  const totalPages = Math.ceil((data?.total || 0) / limit);
+
+  return (
+    <>
+      <h2>Students</h2>
+
+      <div className="d-flex justify-content-between mb-3">
+        <input
+          type="search"
+          className="form-control w-50"
+          placeholder="Search student"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <PermissionGate permission="STUDENT:CREATE">
+          <AddStudentModal />
+        </PermissionGate>
+      </div>
+
+      {isLoading && <div>Loading...</div>}
+
+      {isLoading && <div className="d-flex h-100 justify-content-center align-items-center gap-3">
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>}
+
+      {(!isLoading && studentsColumns && data) && <DataTable columns={studentsColumns} data={data?.studentData as Student[]} />}
+      <div className="d-flex justify-content-center align-items-center gap-3">
+        <button onClick={()=> setPage(page - 1)} disabled={page === 1} className="btn btn-sm btn-dark">Previous</button>
+        <div>Page {page} of {totalPages}</div>
+        <button onClick={()=> setPage(page + 1)} disabled={page === totalPages} className="btn btn-sm btn-dark">Next</button>
+      </div>
+
+      <div className="row mt-4">
+        <div className="col-4 pe-1">
+            <select name="" id="" className="form-select" value={limit} onChange={(e)=> setLimit(Number(e.target.value))}>
+              <option value="2">2</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+            </select>
+        </div>
+        <div className="col-4 px-2">
+            <select name="" id="" className="form-select" value={order} onChange={(e)=> setOrder(e.target.value as "asc" | "desc")}>
+              <option value="asc">Asc</option>
+              <option value="desc">Desc</option>
+            </select>
+        </div>
+        <div className="col-4 ps-1">
+            {/* {sort.map()} */}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default StudentsTable;
